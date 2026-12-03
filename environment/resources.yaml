@@ -12,6 +12,9 @@ resources:
   - name: SKILL.md
     path: SKILL.md
     description: Main skill instructions with valid name/description YAML frontmatter.
+  - name: GITHUB_URL.txt
+    path: GITHUB_URL.txt
+    description: Public GitHub mirror of this exact submission tree, verified byte-identical via git tree comparison.
   - name: resources.yaml
     path: environment/resources.yaml
     description: This resource manifest and the pinned resource limits.
