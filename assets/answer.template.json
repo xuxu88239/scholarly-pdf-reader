@@ -1,0 +1,22 @@
+{
+  "result": {
+    "answer": "用任务要求的语言作答；区分原文报告、推理、未报告、无法判断与材料冲突。",
+    "claim_type": "reported"
+  },
+  "contract_output": {},
+  "evidence": [
+    {
+      "evidence_id": "p001-l0001",
+      "page": 1,
+      "bbox": [72.0, 72.0, 300.0, 84.0],
+      "kind": "text",
+      "role": "body",
+      "quote": "替换为证据索引中与该 ID 和页码绑定的逐字短引，长度不超过 300 字符。",
+      "locator": "page 1, bbox [72.0, 72.0, 300.0, 84.0]",
+      "ocr": false,
+      "coordinate_precision": "line"
+    }
+  ],
+  "uncertainty": [],
+  "notes": ["本文件只是接口模板；示例 ID、坐标与引文均不得复制为真实答案。"]
+}

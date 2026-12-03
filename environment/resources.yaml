@@ -1,0 +1,84 @@
+# All resource paths below are relative to the skill root (the directory that
+# contains SKILL.md), i.e. the directory installed as /skills/weekly-skill.
+entry_script: scripts/sk_entry.py
+entry_url: skill://scripts/sk_entry.py
+path_base: skill_root
+text_files_max: 50
+per_file_bytes_max: 512000
+total_bytes_max: 2097152
+symlinks: false
+prepared_answers: false
+resources:
+  - name: SKILL.md
+    path: SKILL.md
+    description: Main skill instructions with valid name/description YAML frontmatter.
+  - name: resources.yaml
+    path: environment/resources.yaml
+    description: This resource manifest and the pinned resource limits.
+  - name: sk_entry.py
+    path: scripts/sk_entry.py
+    description: Parse-first deterministic entry point; writes an honest partial result early.
+  - name: backends.py
+    path: scripts/backends.py
+    description: PDF backend chain (pymupdf -> poppler -> pypdf) with attempt records; never hard-fails.
+  - name: parse_pdf.py
+    path: scripts/parse_pdf.py
+    description: Layout-aware parser: columns, reading order, running headers, tables, equations, figures, OCR.
+  - name: finalize.py
+    path: scripts/finalize.py
+    description: Merges the actual task answer, binds evidence, writes final JSON, then runs QA.
+  - name: search_evidence.py
+    path: scripts/search_evidence.py
+    description: Literal/regex retrieval over the evidence index with local context.
+  - name: evidence.py
+    path: scripts/evidence.py
+    description: Evidence ID/page-bound quote verification with verbatim/normalised/unverified states.
+  - name: contract.py
+    path: scripts/contract.py
+    description: JSON Schema/descriptor-aware contract discovery, typed placeholders and validation.
+  - name: qa_gate.py
+    path: scripts/qa_gate.py
+    description: Machine-checkable QA gates for final parse/task results.
+  - name: selfcheck.py
+    path: scripts/selfcheck.py
+    description: Final self-check (resource limits, credential scan, measurable audit).
+  - name: common.py
+    path: scripts/common.py
+    description: Shared atomic I/O, sha256 and semantics-preserving quote normalisation helpers.
+  - name: parse-rules.md
+    path: references/parse-rules.md
+    description: Backend chain, column gutter, reading order, headers, tables, equations, Symbol fonts and OCR rules.
+  - name: evidence-discipline.md
+    path: references/evidence-discipline.md
+    description: Page-level evidence rules and the three kinds of "absence".
+  - name: output-contract.md
+    path: references/output-contract.md
+    description: result.json envelope, contract discovery and delivery file list.
+  - name: qa-gates.md
+    path: references/qa-gates.md
+    description: QA gate definitions and severity.
+  - name: failure-modes.md
+    path: references/failure-modes.md
+    description: Exception matrix and honest partial-result behaviour.
+  - name: minimal-example.md
+    path: references/minimal-example.md
+    description: Minimal illustrative input, call sequence and output shape (not a real case).
+  - name: provenance.md
+    path: references/provenance.md
+    description: Record of which public open-source and local skill rules were adapted and how.
+  - name: validation.md
+    path: references/validation.md
+    description: Honest local regression and baseline comparison records; no official scores.
+  - name: answer.template.json
+    path: assets/answer.template.json
+    description: Minimal Agent answer payload template with explicitly non-real evidence placeholders.
+credential_source: none
+credential_env: []
+runtime:
+  python: ">=3.10"
+  required_packages: []
+  backend_chain: ["pymupdf (optional, richest)", "poppler pdftotext/pdftoppm (optional)", "pypdf (optional)"]
+  backend_note: At least one backend is needed for content extraction; absence only downgrades features, never crashes.
+  optional_packages: ["pdfplumber"]
+  external_ocr: "PDF_OCR_COMMAND with {input_pdf}, {page}, {output_dir}"
+  offline: true
